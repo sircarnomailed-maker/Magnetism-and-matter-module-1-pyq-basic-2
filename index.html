@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR Sir — DPP | Magnetism and Matter | EAPCET 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600;1,700&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════ DESIGN TOKENS ═══════════════════ */
+:root {
+  --bg:#060608; --bg2:#09090d; --bg3:#0d0d12; --bg4:#111118; --bg5:#161620;
+  --gold:#c9a84c; --gold-lt:#e8cc80; --gold-dk:#8b6a1a; --gold-pale:#f5ead0;
+  --goldg:linear-gradient(135deg,#f0d060 0%,#c9a84c 45%,#8b6a1a 100%);
+  --goldg-h:linear-gradient(135deg,#fff5cc 0%,#f0d060 40%,#c9a84c 100%);
+  --gold-glow:rgba(201,168,76,.22); --gold-dim:rgba(201,168,76,.06);
+  --border:rgba(201,168,76,.08); --border2:rgba(201,168,76,.18); --border3:rgba(201,168,76,.35);
+  --txt:#f0ebe0; --txt2:#c8bea4; --muted:#9e9880; --dim:#4a4438;
+  --basic:#5b8fd4; --basicg:linear-gradient(135deg,#5b8fd4,#2a5faa);
+  --elite:#a87fd4; --eliteg:linear-gradient(135deg,#a87fd4,#6a3faa);
+  --green:#5dba8e; --greenglow:rgba(93,186,142,.2);
+  --red:rgba(239,68,68,.8);
+  --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold-dk);border-radius:99px}
+@media(pointer:coarse){body{cursor:auto}}
+
+/* CURSOR */
+#cur{position:fixed;pointer-events:none;z-index:9999;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 70%);transform:translate(-50%,-50%);transition:left .05s linear,top .05s linear;will-change:left,top}
+#cur-dot{position:fixed;pointer-events:none;z-index:10000;width:6px;height:6px;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%);box-shadow:0 0 10px var(--gold-glow);transition:transform .1s ease}
+@media(pointer:coarse){#cur,#cur-dot{display:none}}
+
+/* GRAIN + DOTS */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.028;mix-blend-mode:overlay}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(201,168,76,.12) 1px,transparent 1px);background-size:32px 32px;opacity:.2}
+
+/* ORBS */
+.orb{position:fixed;border-radius:50%;filter:blur(160px);pointer-events:none;z-index:0}
+.o1{width:700px;height:700px;top:-280px;left:-180px;background:radial-gradient(circle,rgba(201,168,76,.06),transparent 70%)}
+.o2{width:550px;height:550px;top:40%;right:-180px;background:radial-gradient(circle,rgba(168,127,212,.05),transparent 70%)}
+.o3{width:450px;height:450px;bottom:-80px;left:20%;background:radial-gradient(circle,rgba(91,143,212,.05),transparent 70%)}
+
+/* ANIMATIONS */
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes goldShimmer{0%,100%{background-position:200% center}50%{background-position:-200% center}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,168,76,.5)}100%{box-shadow:0 0 0 16px rgba(201,168,76,0)}}
+
+/* ═══════════════════ HEADER / BRANDING ═══════════════════ */
+.header{position:relative;z-index:2;padding:36px 24px 30px;text-align:center;border-bottom:1px solid var(--border);overflow:hidden;background:linear-gradient(180deg,rgba(201,168,76,.04) 0%,transparent 100%)}
+.header::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:280px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.header::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:600px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent)}
+.brand-logo{width:72px;height:72px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.brand-logo svg{filter:drop-shadow(0 0 20px rgba(201,168,76,.35))}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;letter-spacing:7px;text-transform:uppercase;background:var(--goldg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.brand-tagline{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.ornament{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:18px}
+.orn-line{flex:1;max-width:120px;height:1px}
+.orn-line.l{background:linear-gradient(90deg,transparent,var(--border3))}
+.orn-line.r{background:linear-gradient(90deg,var(--border3),transparent)}
+.orn-d{width:7px;height:7px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 14px var(--gold-glow)}
+.chapter-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(201,168,76,.06);border:1px solid var(--border2);padding:8px 22px;margin-bottom:8px}
+.chapter-badge-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.chapter-badge-sep{width:1px;height:14px;background:var(--border2)}
+.chapter-badge-val{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--gold-lt);letter-spacing:1px}
+.chapter-name{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5vw,50px);font-weight:900;line-height:1.1;margin-bottom:6px}
+.chapter-name span{display:block;background:linear-gradient(160deg,#fff 0%,rgba(255,255,255,.75) 60%,var(--gold-pale) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.chapter-sub{font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;color:var(--txt2);margin-bottom:22px;letter-spacing:.5px}
+
+/* PROGRESS BAR */
+.progress-wrap{max-width:480px;margin:0 auto;padding:0 16px}
+.prog-top{display:flex;justify-content:space-between;margin-bottom:8px}
+.prog-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.prog-pct{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;background:var(--goldg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.prog-track{height:3px;background:rgba(201,168,76,.07);overflow:hidden;margin-bottom:6px}
+.prog-fill{height:100%;background:var(--goldg);width:0%;transition:width .9s var(--ease-out)}
+.prog-count{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1px;text-align:center}
+
+/* STATS RIBBON */
+.stats-ribbon{display:flex;max-width:560px;margin:20px auto 0;background:var(--bg3);border:1px solid var(--border2);overflow:hidden}
+.stat-cell{flex:1;padding:14px 10px;text-align:center;border-right:1px solid var(--border)}
+.stat-cell:last-child{border-right:none}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;display:block;background:var(--goldg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px;display:block}
+
+/* ═══════════════════ MAIN CONTENT ═══════════════════ */
+.main{max-width:860px;margin:0 auto;padding:32px 20px 80px;position:relative;z-index:1}
+
+/* SECTION HEADER */
+.section-hdr{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.section-hdr-d{width:7px;height:7px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 10px var(--gold-glow);flex-shrink:0}
+.section-hdr-txt{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--txt)}
+.section-hdr-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+.section-hdr-count{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+/* ═══════════════════ QUESTION CARD ═══════════════════ */
+.q-card{background:var(--bg3);border:1px solid var(--border);margin-bottom:16px;transition:border-color .3s;position:relative;overflow:hidden;animation:riseIn .5s var(--ease-out) both}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.2),transparent);opacity:0;transition:opacity .3s}
+.q-card:hover{border-color:var(--border2)}
+.q-card:hover::before{opacity:1}
+.q-card.answered-correct{border-color:rgba(93,186,142,.4);background:linear-gradient(180deg,rgba(93,186,142,.04),var(--bg3))}
+.q-card.answered-wrong{border-color:rgba(239,68,68,.3);background:linear-gradient(180deg,rgba(239,68,68,.03),var(--bg3))}
+
+/* Q HEADER */
+.q-head{display:flex;align-items:flex-start;gap:14px;padding:18px 18px 14px}
+.q-num{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--gold-dk);min-width:32px;padding-top:2px;flex-shrink:0}
+.q-year-tag{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;border:1px solid var(--border2);background:rgba(201,168,76,.06);color:var(--gold);flex-shrink:0;margin-top:2px}
+.q-text{font-family:'Outfit',sans-serif;font-size:14.5px;font-weight:400;line-height:1.75;color:var(--txt);flex:1}
+.q-status{width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px;font-size:10px;opacity:0;transition:opacity .3s}
+.q-card.answered-correct .q-status{opacity:1;background:rgba(93,186,142,.2);border:1px solid rgba(93,186,142,.4);color:var(--green)}
+.q-card.answered-wrong .q-status{opacity:1;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#f87171}
+
+/* OPTIONS */
+.q-options{padding:0 18px 14px 64px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:580px){.q-options{grid-template-columns:1fr;padding-left:18px}}
+.opt-btn{display:flex;align-items:flex-start;gap:10px;background:var(--bg4);border:1px solid var(--border);padding:11px 14px;cursor:pointer;transition:all .25s;text-align:left;font-family:'Outfit',sans-serif;font-size:13.5px;color:var(--txt2);line-height:1.5;position:relative;overflow:hidden}
+.opt-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(201,168,76,.04),transparent);transform:translateX(-100%);transition:transform .4s}
+.opt-btn:hover:not(:disabled){border-color:var(--border2);color:var(--txt);background:rgba(201,168,76,.04)}
+.opt-btn:hover:not(:disabled)::before{transform:translateX(100%)}
+.opt-letter{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);min-width:16px;padding-top:1px;flex-shrink:0}
+.opt-btn.correct{border-color:rgba(93,186,142,.5)!important;background:rgba(93,186,142,.08)!important;color:var(--green)!important}
+.opt-btn.wrong{border-color:rgba(239,68,68,.4)!important;background:rgba(239,68,68,.07)!important;color:#f87171!important}
+.opt-btn.reveal-correct{border-color:rgba(93,186,142,.5)!important;background:rgba(93,186,142,.08)!important;color:var(--green)!important}
+.opt-btn:disabled{cursor:not-allowed}
+
+/* ANSWER REVEAL */
+.answer-reveal{margin:0 18px 0 64px;background:rgba(93,186,142,.06);border:1px solid rgba(93,186,142,.2);padding:10px 14px;display:none;align-items:center;gap:10px;margin-bottom:12px}
+@media(max-width:580px){.answer-reveal{margin-left:18px}}
+.answer-reveal.show{display:flex}
+.ar-icon{color:var(--green);font-size:14px;flex-shrink:0}
+.ar-text{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green)}
+.ar-ans{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--green);margin-left:auto}
+
+/* ACTION ROW */
+.q-actions{display:flex;align-items:center;gap:8px;padding:0 18px 16px 64px;flex-wrap:wrap}
+@media(max-width:580px){.q-actions{padding-left:18px}}
+.act-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.act-btn:hover{border-color:var(--border2);color:var(--txt2)}
+.act-btn.video-btn{border-color:rgba(91,143,212,.3);color:#8bb8f0}
+.act-btn.video-btn:hover{background:rgba(91,143,212,.08);border-color:rgba(91,143,212,.5)}
+.act-btn.concept-btn{border-color:rgba(201,168,76,.2);color:var(--gold)}
+.act-btn.concept-btn:hover{background:rgba(201,168,76,.06);border-color:var(--border3)}
+.act-btn svg{width:12px;height:12px;flex-shrink:0}
+
+/* CONCEPT BOX */
+.concept-box{margin:0 18px 14px 64px;background:rgba(201,168,76,.04);border:1px solid var(--border2);padding:16px;display:none;border-left:3px solid var(--gold-dk)}
+@media(max-width:580px){.concept-box{margin-left:18px}}
+.concept-box.show{display:block;animation:fadeIn .3s ease}
+.concept-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.concept-lbl::after{content:'';flex:1;height:1px;background:var(--border2)}
+.concept-text{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:300;color:var(--txt2);line-height:1.75}
+.concept-text strong{color:var(--gold-lt);font-weight:600}
+.concept-formula{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--txt);background:var(--bg5);border:1px solid var(--border);padding:8px 12px;margin:8px 0;display:block;letter-spacing:.5px}
+.concept-trap{margin-top:10px;padding:8px 12px;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:#f87171}
+.concept-trap::before{content:'⚠ Trap: '}
+
+/* VIDEO MODAL */
+.vid-overlay{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.92);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.vid-overlay.show{opacity:1;pointer-events:all}
+.vid-box{background:var(--bg4);border:1px solid var(--border2);padding:0;max-width:680px;width:100%;position:relative}
+.vid-box::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.vid-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border)}
+.vid-title{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--gold-lt)}
+.vid-close{background:none;border:1px solid var(--border);color:var(--muted);width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.vid-close:hover{border-color:var(--border2);color:var(--txt)}
+.vid-body{padding:20px 18px}
+.vid-no-link{text-align:center;padding:28px 0}
+.vid-no-link-icon{font-size:32px;margin-bottom:10px}
+.vid-no-link-text{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.vid-link-input{width:100%;background:var(--bg5);border:1px solid var(--border);padding:11px 14px;color:var(--txt);font-family:'Outfit',sans-serif;font-size:14px;outline:none;margin-bottom:10px;transition:border-color .2s}
+.vid-link-input:focus{border-color:var(--border3)}
+.vid-link-input::placeholder{color:var(--dim);font-size:12px}
+.vid-save-btn{width:100%;padding:11px;background:rgba(201,168,76,.08);border:1px solid var(--border3);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.vid-save-btn:hover{background:rgba(201,168,76,.16);transform:translateY(-1px)}
+.vid-frame-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.vid-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.vid-open-link{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(91,143,212,.08);border:1px solid rgba(91,143,212,.3);color:#8bb8f0;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .2s;margin-top:12px}
+.vid-open-link:hover{background:rgba(91,143,212,.16)}
+
+/* ═══════════════════ ASSIGN TEST SECTION ═══════════════════ */
+.assign-test{max-width:860px;margin:0 auto;padding:0 20px 60px;position:relative;z-index:1}
+.assign-card{background:var(--bg3);border:1px solid var(--border2);padding:32px;text-align:center;position:relative;overflow:hidden}
+.assign-card::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.assign-card::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent)}
+.assign-icon{width:64px;height:64px;margin:0 auto 16px;background:rgba(201,168,76,.06);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:28px}
+.assign-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;background:var(--goldg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.assign-sub{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:300;color:var(--txt2);margin-bottom:22px;line-height:1.7;max-width:400px;margin-left:auto;margin-right:auto}
+.assign-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;background:rgba(201,168,76,.08);border:2px solid var(--border3);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.assign-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(201,168,76,.1),transparent);transform:translateX(-100%);transition:transform .4s}
+.assign-btn:hover{background:rgba(201,168,76,.15);transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,.2)}
+.assign-btn:hover::before{transform:translateX(100%)}
+.assign-badge{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+.assign-badge-d{width:4px;height:4px;border-radius:50%;background:var(--green)}
+
+/* SCORE SUMMARY (end) */
+.score-summary{max-width:560px;margin:0 auto 32px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sc-cell{flex:1;min-width:120px;background:var(--bg4);border:1px solid var(--border);padding:14px 12px;text-align:center}
+.sc-val{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;display:block}
+.sc-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;display:block}
+.sc-correct .sc-val{background:linear-gradient(135deg,var(--green),#2a8f5a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sc-wrong .sc-val{color:#f87171}
+.sc-total .sc-val{background:var(--goldg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* STICKY PROGRESS BAR */
+.sticky-prog{position:sticky;top:0;z-index:100;background:rgba(6,6,8,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;gap:14px}
+.sp-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.sp-track{flex:1;height:2px;background:rgba(201,168,76,.07);overflow:hidden}
+.sp-fill{height:100%;background:var(--goldg);width:0%;transition:width .5s var(--ease-out)}
+.sp-pct{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;background:var(--goldg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
+.sp-score{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);white-space:nowrap}
+
+/* TOAST */
+#toastContainer{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:9500;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--bg4);border:1px solid var(--border2);padding:10px 20px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--txt2);opacity:0;transform:translateY(8px);animation:toastIn .35s var(--ease-bounce) forwards}
+.toast.success{border-color:rgba(93,186,142,.4);color:var(--green)}
+.toast.error{border-color:rgba(239,68,68,.4);color:#f87171}
+@keyframes toastIn{to{opacity:1;transform:translateY(0)}}
+
+/* FOOTER */
+.footer{position:relative;z-index:1;padding:24px;text-align:center;border-top:1px solid var(--border)}
+.footer-txt{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.footer-dot{width:3px;height:3px;border-radius:50%;background:var(--gold-dk)}
+
+
+/* SCROLL TOP */
+#scrollTop{position:fixed;bottom:24px;right:20px;z-index:200;background:var(--bg4);border:1px solid var(--border2);color:var(--gold);width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;opacity:0;pointer-events:none}
+#scrollTop.show{opacity:1;pointer-events:all}
+#scrollTop:hover{background:rgba(201,168,76,.08);transform:translateY(-2px)}
+
+/* ═══════════════════ MOBILE RESPONSIVE ═══════════════════ */
+@media(max-width: 600px) {
+  /* Header */
+  .header{padding:24px 16px 22px}
+  .brand-logo svg{width:56px;height:56px}
+  .brand-name{font-size:22px;letter-spacing:4px}
+  .brand-tagline{font-size:8px;letter-spacing:2px}
+  .chapter-badge{padding:6px 14px;flex-wrap:wrap;gap:6px;justify-content:center}
+  .chapter-badge-sep{display:none}
+  .chapter-name{font-size:26px!important}
+  .chapter-sub{font-size:12px}
+  .progress-wrap{padding:0 8px}
+  .stats-ribbon{flex-wrap:wrap}
+  .stat-cell{min-width:50%;border-bottom:1px solid var(--border)}
+  .stat-val{font-size:20px}
+
+  /* Sticky bar */
+  .sticky-prog{padding:7px 12px;gap:8px}
+  .sp-lbl{display:none}
+  .sp-pct{font-size:12px}
+  .sp-score{font-size:8px}
+
+  /* Main */
+  .main{padding:16px 10px 60px}
+
+  /* Question card */
+  .q-head{padding:14px 12px 10px;gap:8px}
+  .q-num{font-size:12px;min-width:26px}
+  .q-year-tag{font-size:7px;padding:2px 6px}
+  .q-text{font-size:13.5px;line-height:1.7}
+
+  /* Options — single column on mobile */
+  .q-options{grid-template-columns:1fr!important;padding:0 12px 10px!important;gap:6px}
+  .opt-btn{padding:10px 12px;font-size:13px}
+  .opt-letter{font-size:9px;min-width:14px}
+
+  /* Answer reveal */
+  .answer-reveal{margin:0 12px 10px!important;padding:8px 10px;flex-wrap:wrap;gap:6px}
+  .ar-text{font-size:8px}
+  .ar-ans{font-size:13px;margin-left:0;width:100%}
+
+  /* Actions */
+  .q-actions{padding:0 12px 12px!important;gap:6px}
+  .act-btn{padding:7px 10px;font-size:8px;letter-spacing:1px}
+
+  /* Concept box */
+  .concept-box{margin:0 12px 12px!important;padding:12px}
+  .concept-text{font-size:13px}
+  .concept-formula{font-size:11px;padding:6px 10px}
+  .concept-trap{font-size:8px;padding:6px 10px}
+
+  /* Video modal */
+  .vid-box{margin:0 8px;max-width:100%}
+  .vid-header{padding:12px 14px}
+  .vid-title{font-size:14px}
+  .vid-body{padding:14px 12px}
+  .vid-link-input{font-size:13px;padding:10px 12px}
+  .vid-save-btn{font-size:8px;padding:10px}
+
+  /* Assign test */
+  .assign-test{padding:0 10px 50px}
+  .assign-card{padding:24px 16px}
+  .assign-title{font-size:22px}
+  .assign-sub{font-size:13px}
+  .assign-btn{padding:12px 20px;font-size:9px;letter-spacing:2px}
+
+  /* Score summary */
+  .score-summary{gap:6px}
+  .sc-cell{min-width:100px;padding:12px 8px}
+  .sc-val{font-size:22px}
+
+  /* Footer */
+  .footer{padding:18px 12px}
+  .footer-txt{font-size:7px;gap:6px}
+
+  /* Scroll top */
+  #scrollTop{bottom:16px;right:12px;width:32px;height:32px}
+}
+
+@media(max-width: 380px) {
+  .brand-name{font-size:18px;letter-spacing:3px}
+  .chapter-name{font-size:22px!important}
+  .q-text{font-size:13px}
+  .opt-btn{font-size:12.5px}
+  .act-btn{font-size:7.5px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+<div id="cur"></div>
+<div id="cur-dot"></div>
+<div id="toastContainer"></div>
+
+<!-- VIDEO MODAL -->
+<div class="vid-overlay" id="vidOverlay" onclick="closeVidIfOutside(event)">
+  <div class="vid-box" id="vidBox">
+    <div class="vid-header">
+      <div class="vid-title" id="vidTitle">Video Solution</div>
+      <button class="vid-close" onclick="closeVid()">✕</button>
+    </div>
+    <div class="vid-body" id="vidBody"></div>
+  </div>
+</div>
+
+<!-- HEADER / BRANDING -->
+<div class="header">
+  <div class="brand-logo">
+    <svg width="72" height="72" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0d060"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#8b6a1a"/></linearGradient></defs>
+      <rect x="10" y="10" width="80" height="80" rx="8" fill="#0d0d12" stroke="#c9a84c" stroke-width="2"/>
+      <polygon points="50,16 84,50 50,84 16,50" fill="none" stroke="url(#g)" stroke-width="1.5" opacity="0.5"/>
+      <text x="50" y="56" font-family="Georgia,serif" font-size="26" font-weight="900" text-anchor="middle" fill="url(#g)">AR</text>
+    </svg>
+  </div>
+  <div class="brand-name">AR Sir</div>
+  <div class="brand-tagline">EAPCET 2027 · Physics · Daily Practice Problems</div>
+  <div class="ornament">
+    <div class="orn-line l"></div>
+    <div class="orn-d"></div>
+    <div class="orn-line r"></div>
+  </div>
+  <div class="chapter-badge">
+    <span class="chapter-badge-lbl">Chapter 18</span>
+    <span class="chapter-badge-sep"></span>
+    <span class="chapter-badge-val">Module: PYQ Practice Set</span>
+  </div>
+  <div class="chapter-name"><span>Magnetism &amp; Matter</span></div>
+  <div class="chapter-sub">EAPCET Previous Year Questions · 2019 – 2025 · by AR Sir</div>
+
+  <div class="progress-wrap">
+    <div class="prog-top">
+      <span class="prog-lbl">DPP Progress</span>
+      <span class="prog-pct" id="hdrPct">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="hdrFill"></div></div>
+    <div class="prog-count" id="hdrCount">0 of 24 questions attempted</div>
+  </div>
+
+  <div class="stats-ribbon">
+    <div class="stat-cell"><span class="stat-val" id="st-correct">0</span><span class="stat-lbl">Correct</span></div>
+    <div class="stat-cell"><span class="stat-val" id="st-wrong">0</span><span class="stat-lbl">Wrong</span></div>
+    <div class="stat-cell"><span class="stat-val" id="st-score">0%</span><span class="stat-lbl">Score</span></div>
+    <div class="stat-cell"><span class="stat-val" id="st-left">24</span><span class="stat-lbl">Remaining</span></div>
+  </div>
+</div>
+
+<!-- STICKY PROGRESS -->
+<div class="sticky-prog">
+  <span class="sp-lbl">◆ AR Sir · Magnetism DPP</span>
+  <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
+  <span class="sp-pct" id="spPct">0%</span>
+  <span class="sp-score" id="spScore">0/24</span>
+</div>
+
+<!-- QUESTIONS -->
+<div class="main" id="qContainer"></div>
+
+<!-- SCORE SUMMARY -->
+<div class="assign-test" id="summarySection" style="display:none">
+  <div class="score-summary">
+    <div class="sc-cell sc-correct"><span class="sc-val" id="sum-correct">0</span><span class="sc-lbl">✓ Correct</span></div>
+    <div class="sc-cell sc-wrong"><span class="sc-val" id="sum-wrong">0</span><span class="sc-lbl">✗ Wrong</span></div>
+    <div class="sc-cell sc-total"><span class="sc-val" id="sum-pct">0%</span><span class="sc-lbl">Final Score</span></div>
+  </div>
+</div>
+
+<!-- ASSIGN TEST -->
+<div class="assign-test">
+  <div class="assign-card">
+    <div class="assign-icon">📋</div>
+    <div class="assign-title">Assign Test</div>
+    <div class="assign-sub">Done with the DPP? Take the full chapter test on Telegram. Message AR Sir to get your personalised test link and detailed performance analysis.</div>
+    <a class="assign-btn" href="https://t.me/CaliberEdgePhysics" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-16.2 6.7a2.25 2.25 0 0 0 .154 4.247l3.965 1.195 1.915 5.739a1.5 1.5 0 0 0 2.671.287l2.268-3.586 4.464 3.235a2.244 2.244 0 0 0 3.467-1.512l2.44-15.22a2.244 2.244 0 0 0-3.122-2.3z"/></svg>
+      ◆ Join Telegram &amp; Get Test
+    </a>
+    <div class="assign-badge">
+      <div class="assign-badge-d"></div>
+      <span>AR Sir · EAPCET 2027 · Physics</span>
+      <div class="assign-badge-d"></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-txt">
+    <div class="footer-dot"></div><span>AR Sir</span>
+    <div class="footer-dot"></div><span>EAPCET 2027</span>
+    <div class="footer-dot"></div><span>Magnetism &amp; Matter</span>
+    <div class="footer-dot"></div><span>Physics</span>
+  </div>
+</div>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+'use strict';
+
+/* ═══════════════ QUESTION DATA ═══════════════ */
+const QUESTIONS = [
+  {
+    id:1, year:'2 May 2025, S-1',
+    text:'If the magnetic susceptibility of a substance is 0.6, then the ratio of permeability of the substance and permeability of free space is',
+    opts:['6:5','7:4','8:5','3:5'],
+    ans:'c',
+    concept:`<strong>Key Formula:</strong> μ<sub>r</sub> = 1 + χ<br><span class="concept-formula">μ_r = 1 + 0.6 = 1.6 = 8/5</span>Relative permeability = 1 + susceptibility (χ). For χ = 0.6 → μ<sub>r</sub> = 1.6 = 8:5.<div class="concept-trap">χ > 0 means paramagnetic / ferromagnetic material. Don't confuse μ<sub>r</sub> with μ itself!</div>`,
+    videoKey:'q1'
+  },
+  {
+    id:4, year:'3 May 2025, S-2',
+    text:'A solenoid of 1000 turns per metre has a core of material with relative permeability 400. The windings of the solenoid are insulated from the core and a current of 2 A is passed through the solenoid. Then, the value of the magnetic intensity inside the solenoid is',
+    opts:['2×10³ A m⁻¹','1.0 A m⁻¹','8×10⁵ A m⁻¹','794 A m⁻¹'],
+    ans:'a',
+    concept:`<strong>Magnetic Intensity H:</strong> Does NOT depend on the core material!<span class="concept-formula">H = nI = 1000 × 2 = 2000 = 2×10³ A/m</span>H is a property of the current and geometry only. B depends on μ<sub>r</sub>, H does not.<div class="concept-trap">Many students multiply by μ<sub>r</sub>=400. That gives B, NOT H!</div>`,
+    videoKey:'q4'
+  },
+  {
+    id:5, year:'4 May 2025, S-1',
+    text:'A short bar magnet of magnetic moment 2.5 A·m² is kept in a uniform magnetic field of 4×10⁻⁵ T. The work done in moving the magnet from its most stable to most unstable position is',
+    opts:['40×10⁻⁵ J','25×10⁻⁵ J','10×10⁻⁵ J','20×10⁻⁵ J'],
+    ans:'d',
+    concept:`<strong>Work done against field:</strong><span class="concept-formula">W = MB(cos θ₁ − cos θ₂)</span>Most stable: θ=0° (cos0=1); Most unstable: θ=180° (cos180=−1)<span class="concept-formula">W = MB(1−(−1)) = 2MB = 2×2.5×4×10⁻⁵ = 20×10⁻⁵ J</span><div class="concept-trap">Don't use W = MB alone — that's only from 90° to 0°!</div>`,
+    videoKey:'q5'
+  },
+  {
+    id:6, year:'4 May 2025, S-2',
+    text:'At a certain place in the magnetic meridian the Earth\'s magnetic field is twice its vertical component. The ratio of horizontal component to the total magnetic field of the Earth at the place is',
+    opts:['√3:2','1:2','1:3','1:√3'],
+    ans:'a',
+    concept:`Let B<sub>H</sub>=H, B<sub>V</sub>=V, total B=B.<span class="concept-formula">B = 2V → V = B/2</span><span class="concept-formula">H² + V² = B² → H² = B² − B²/4 = 3B²/4 → H = (√3/2)B</span><span class="concept-formula">H:B = (√3/2):1 = √3:2</span><div class="concept-trap">The exact answer is √3:2. Don't approximate to 3:2!</div>`,
+    videoKey:'q6'
+  },
+  {
+    id:7, year:'9 May 2024, S-1',
+    text:'The most exotic diamagnetic materials are',
+    opts:['Superconductors','Semiconductors','Conductors','Resistors'],
+    ans:'a',
+    concept:`<strong>Diamagnetic materials:</strong> χ is small and negative (−1 ≤ χ < 0).<span class="concept-formula">Superconductors: χ = −1 (perfect diamagnet)</span>Superconductors expel ALL magnetic flux (Meissner effect) — the most extreme diamagnetic behaviour known.<div class="concept-trap">χ = −1 means B = 0 inside superconductor. Don't confuse with ordinary diamagnets like Bismuth (χ ≈ −1.7×10⁻⁵).</div>`,
+    videoKey:'q7'
+  },
+  {
+    id:8, year:'9 May 2024, S-2',
+    text:'If a bar magnet of moment 10⁻⁴ A·m² is kept in a uniform magnetic field of 12×10⁻³ T such that it makes an angle of 30° with the direction of magnetic field, then the torque acting on the magnet is',
+    opts:['6×10⁻⁷ N·m','6×10⁻⁵ N·m','12×10⁻⁷ N·m','12×10⁻⁵ N·m'],
+    ans:'a',
+    concept:`<strong>Torque on a dipole:</strong><span class="concept-formula">τ = MB sin θ = 10⁻⁴ × 12×10⁻³ × sin 30°</span><span class="concept-formula">= 10⁻⁴ × 12×10⁻³ × 0.5 = 6×10⁻⁷ N·m</span><div class="concept-trap">sin 30° = 0.5, NOT cos 30°. Torque uses sine, PE uses cosine!</div>`,
+    videoKey:'q8'
+  },
+  {
+    id:9, year:'10 May 2024, S-1',
+    text:'A circular coil carrying a current of 2.5 A is free to rotate about an axis in its plane perpendicular to an external field. The time period of oscillation is T. If the current through the coil is 10 A, the time period of oscillation is',
+    opts:['T/2','T','2T','T/4'],
+    ans:'a',
+    concept:`<strong>Time period of magnetic oscillation:</strong><span class="concept-formula">T = 2π√(I_moment / MB)</span>T ∝ 1/√M ∝ 1/√I (since M ∝ current I)<span class="concept-formula">T₂/T₁ = √(I₁/I₂) = √(2.5/10) = √(1/4) = 1/2</span>So T₂ = T/2<div class="concept-trap">T ∝ 1/√(magnetic moment), not 1/M directly.</div>`,
+    videoKey:'q9'
+  },
+  {
+    id:10, year:'10 May 2024, S-2',
+    text:'A short bar magnet placed in a uniform magnetic field makes an angle with the field and experiences a torque. If the angle is changed from 30° to 45°, the torque on the magnet',
+    opts:['Increases by 50%','Decreases by 50%','Decreases by 41.4%','Increases by 41.4%'],
+    ans:'d',
+    concept:`<strong>τ = MB sin θ</strong><span class="concept-formula">τ₁ = MB sin 30° = 0.5 MB</span><span class="concept-formula">τ₂ = MB sin 45° = 0.707 MB</span><span class="concept-formula">% change = (τ₂−τ₁)/τ₁ × 100 = (0.707−0.5)/0.5 × 100 = 41.4%</span>Since τ₂ > τ₁, torque increases by 41.4%<div class="concept-trap">Check sign: 45° > 30° so sin increases → torque increases!</div>`,
+    videoKey:'q10'
+  },
+  {
+    id:12, year:'12 May 2023, S-1',
+    text:'A bar magnet has coercivity 4×10³ A·m⁻¹. It is placed inside a solenoid of 12 cm length and 60 turns. The current that should be passed through the solenoid to demagnetise the bar magnet is',
+    opts:['2 A','4 A','6 A','8 A'],
+    ans:'d',
+    concept:`<strong>Coercivity = H needed to demagnetise</strong><span class="concept-formula">H = nI where n = N/L = 60/0.12 = 500 turns/m</span><span class="concept-formula">I = H/n = 4000/500 = 8 A</span><div class="concept-trap">Use n = N/L (turns per metre), NOT just N. Convert L to metres: 12 cm = 0.12 m!</div>`,
+    videoKey:'q12'
+  },
+  {
+    id:13, year:'12 May 2023, S-2',
+    text:'The magnetic susceptibility of ferromagnetic materials is',
+    opts:['< 0','> 1','= 1','= 0'],
+    ans:'b',
+    concept:`<strong>Susceptibility comparison:</strong><span class="concept-formula">Diamagnetic: χ small negative (−1 ≤ χ < 0)</span><span class="concept-formula">Paramagnetic: χ small positive (0 < χ < 1)</span><span class="concept-formula">Ferromagnetic: χ >> 1 (thousands!)</span>Ferromagnets are so strongly magnetised that χ can be in thousands.<div class="concept-trap">χ > 1 is exclusive to ferromagnets — no other material type has this.</div>`,
+    videoKey:'q13'
+  },
+  {
+    id:14, year:'12 May 2023, S-2',
+    text:'If the vertical component of earth\'s magnetic field is 0.5×10⁻⁴ T at a point, when an aeroplane of wing span 4 m is moving horizontally at 360 km/h, then the motional EMF forced across the ends of the wings is',
+    opts:['20×10⁻⁴ V','20×10⁻² V','20×10⁻³ V','2×10⁻⁴ V'],
+    ans:'c',
+    concept:`<strong>Motional EMF: ε = Bv·l</strong> (only vertical B contributes for horizontal motion)<span class="concept-formula">v = 360 km/h = 100 m/s</span><span class="concept-formula">ε = B_V × v × l = 0.5×10⁻⁴ × 100 × 4 = 20×10⁻³ V</span><div class="concept-trap">Only the VERTICAL component of B causes EMF for horizontal flight. The horizontal component contributes nothing here!</div>`,
+    videoKey:'q14'
+  },
+  {
+    id:15, year:'13 May 2023, S-1',
+    text:'Materials suitable for permanent magnets must have which of the following properties?',
+    opts:['High retentivity, low coercivity, high permeability','Low retentivity, low coercivity, low permeability','Low retentivity, high coercivity, low permeability','High retentivity, high coercivity, high permeability'],
+    ans:'d',
+    concept:`<strong>Permanent Magnet requirements:</strong><span class="concept-formula">✓ High retentivity — stays magnetised</span><span class="concept-formula">✓ High coercivity — resists demagnetisation</span><span class="concept-formula">✓ High permeability — easily reaches saturation</span>Examples: Steel, Alnico, Neodymium magnets.<div class="concept-trap">Electromagnet core needs HIGH retentivity but LOW coercivity (so it can be switched off easily!). Don't mix the two!</div>`,
+    videoKey:'q15'
+  },
+  {
+    id:17, year:'13 May 2023, S-2',
+    text:'The period of oscillation of a bar magnet at a place is 2 s. At the same place, the period of oscillation of another identical bar magnet whose magnetic moment is 4 times that of the first magnet is',
+    opts:['4 s','1 s','2 s','0.5 s'],
+    ans:'b',
+    concept:`<strong>T = 2π√(I_inertia / MB)</strong><br>For identical bars, moment of inertia I is the same.<span class="concept-formula">T ∝ 1/√M</span><span class="concept-formula">T₂/T₁ = √(M₁/M₂) = √(1/4) = 1/2</span><span class="concept-formula">T₂ = T₁/2 = 2/2 = 1 s</span><div class="concept-trap">M increases → T decreases. Stronger magnet oscillates FASTER.</div>`,
+    videoKey:'q17'
+  },
+  {
+    id:18, year:'14 May 2023, S-1',
+    text:'If χ is the susceptibility and μᵣ is the relative permeability of a ferromagnetic substance, then',
+    opts:['χ ≪ 1','μᵣ ≪ 1','μᵣ = 0','χ ≫ 1'],
+    ans:'d',
+    concept:`<strong>Ferromagnetic substances:</strong><span class="concept-formula">χ >> 1 (can be in thousands, up to ~10⁵)</span><span class="concept-formula">μ_r = 1 + χ >> 1 as well</span>High χ and high μ<sub>r</sub> are hallmarks of ferromagnets like iron, nickel, cobalt.<div class="concept-trap">Paramagnetic: χ is small positive. Ferromagnetic: χ >> 1. Both μ_r and χ are large for ferromagnets.</div>`,
+    videoKey:'q18'
+  },
+  {
+    id:19, year:'14 May 2023, S-2',
+    text:'A bar magnet of magnetic moment 2 A·m² lies aligned with the direction of a uniform magnetic field of 0.3 T. The amount of work required by an external torque to turn the magnet so as to align its magnetic moment normal to the field direction is',
+    opts:['0.15 J','0.3 J','0.6 J','1.2 J'],
+    ans:'c',
+    concept:`<strong>W = MB(cos θ₁ − cos θ₂)</strong><br>Initial: θ₁ = 0° (aligned), Final: θ₂ = 90° (normal)<span class="concept-formula">W = MB(cos 0° − cos 90°) = MB(1 − 0) = MB</span><span class="concept-formula">W = 2 × 0.3 = 0.6 J</span><div class="concept-trap">When turning from 0° to 90°, W = MB. When turning from 0° to 180°, W = 2MB.</div>`,
+    videoKey:'q19'
+  },
+  {
+    id:21, year:'19 July 2022, S-2',
+    text:'The magnitude of axial field due to a bar magnet at a distance of 1 m is found to be 5×10⁻⁸ T. The magnetic moment of the bar magnet is (μ₀ = 4π×10⁻⁷)',
+    opts:['0.20 A·m²','0.25 A·m²','0.50 A·m²','0.40 A·m²'],
+    ans:'b',
+    concept:`<strong>Axial field of a short bar magnet:</strong><span class="concept-formula">B = (μ₀/4π) × 2M/d³</span><span class="concept-formula">5×10⁻⁸ = 10⁻⁷ × 2M/1³</span><span class="concept-formula">M = 5×10⁻⁸/(2×10⁻⁷) = 0.25 A·m²</span><div class="concept-trap">Axial formula has 2M; Equatorial formula has M only. Factor of 2 matters!</div>`,
+    videoKey:'q21'
+  },
+  {
+    id:25, year:'9 Sep 2020, S-2',
+    text:'A bar magnet having magnetic moment M is bent as an arc. Its magnetic moment',
+    opts:['Decreases','Increases','Does not change','May increase or decrease'],
+    ans:'a',
+    concept:`<strong>Magnetic moment = m × 2l</strong> where 2l is the effective length (pole-to-pole distance).<span class="concept-formula">When bent into arc, the effective length DECREASES</span><span class="concept-formula">M = m × 2l → if 2l decreases → M decreases</span>The pole strength (m) remains unchanged. Only the separation between poles changes.<div class="concept-trap">Don't confuse pole strength with magnetic moment. Pole strength is conserved; magnetic moment is not!</div>`,
+    videoKey:'q25'
+  },
+  {
+    id:26, year:'10 Sep 2020, S-1',
+    text:'If relative permeability of iron is 5500, then its susceptibility is',
+    opts:['5500×10⁷','5500×10⁻⁷','5501','5499'],
+    ans:'d',
+    concept:`<strong>Relation: μ<sub>r</sub> = 1 + χ</strong><span class="concept-formula">χ = μ_r − 1 = 5500 − 1 = 5499</span>Simple subtraction! The susceptibility is always one less than relative permeability for any material.<div class="concept-trap">It's NOT μ_r × anything. Just χ = μ_r − 1.</div>`,
+    videoKey:'q26'
+  },
+  {
+    id:28, year:'10 Sep 2020, S-2',
+    text:'A particle of charge q and mass m moves in a circular orbit of radius r with angular speed ω. The ratio of the magnitude of its magnetic moment to that of its angular momentum is',
+    opts:['qmω','q/2mr','q/2m','2q/m'],
+    ans:'c',
+    concept:`<strong>Magnetic moment:</strong> μ = IA = (q/T)·πr²<span class="concept-formula">μ = (qω/2π)·πr² = qωr²/2</span><strong>Angular momentum:</strong> L = mr²ω<span class="concept-formula">μ/L = (qωr²/2)/(mr²ω) = q/2m</span><div class="concept-trap">This result q/2m is universal — independent of r and ω! It's called the gyromagnetic ratio.</div>`,
+    videoKey:'q28'
+  },
+  {
+    id:30, year:'11 Sep 2020, S-1',
+    text:'Let m and r be the dipole moment and radius of earth respectively. Then, the earth\'s magnetic field at the equator is',
+    opts:['μ₀/4π · m/r³','μ₀/8π · m/r³','μ₀/2π · m/r³','μ₀π · m/r³'],
+    ans:'a',
+    concept:`<strong>Equatorial field of a magnetic dipole:</strong><span class="concept-formula">B_eq = (μ₀/4π) × M/r³</span>At equator, the field direction is opposite to the dipole moment direction.<span class="concept-formula">Compare: B_axial = (μ₀/4π) × 2M/r³ (note factor 2)</span><div class="concept-trap">Equatorial has NO factor 2. Axial has 2. Equatorial = half of axial for same distance!</div>`,
+    videoKey:'q30'
+  },
+  {
+    id:31, year:'14 Sep 2020, S-1',
+    text:'A particle of mass m and charge Q moving with a speed v in a circular path of radius R has magnetic moment μ. If the mass of the particle is doubled and maintains the same speed while revolving in the same circular path, then the magnetic moment will be',
+    opts:['Doubled','Halved','Tripled','Unchanged'],
+    ans:'d',
+    concept:`<strong>Magnetic moment of circular motion:</strong><span class="concept-formula">μ = IA = (Q/T)·πR²</span><span class="concept-formula">T = 2πR/v → μ = Qv R/2</span>μ depends on Q, v, R only — NOT on mass m!<span class="concept-formula">Doubling mass with same v and R → μ unchanged</span><div class="concept-trap">Mass affects time period of circular motion in B field, but here R and v are given as SAME. So μ is unchanged.</div>`,
+    videoKey:'q31'
+  },
+  {
+    id:32, year:'14 Sep 2020, S-1',
+    text:'A short bar magnet placed with its axis at 30° with an external field of 800 G experiences a torque of 0.016 N·m. The magnetic moment of the bar magnet is',
+    opts:['0.4 A·m²','0.5 A·m²','0.6 A·m²','0.7 A·m²'],
+    ans:'a',
+    concept:`<strong>τ = MB sin θ</strong><span class="concept-formula">B = 800 G = 800×10⁻⁴ T = 0.08 T</span><span class="concept-formula">0.016 = M × 0.08 × sin 30° = M × 0.08 × 0.5 = 0.04M</span><span class="concept-formula">M = 0.016/0.04 = 0.4 A·m²</span><div class="concept-trap">Convert Gauss to Tesla: 1 G = 10⁻⁴ T. Don't forget this conversion!</div>`,
+    videoKey:'q32'
+  },
+  {
+    id:33, year:'14 Sep 2020, S-2',
+    text:'Which of the following is desirable for making permanent magnets?',
+    opts:['Low coercive field and low retentivity','Low coercive field and high retentivity','High coercive field and high retentivity','High coercive field and low retentivity'],
+    ans:'c',
+    concept:`<strong>Permanent Magnets need:</strong><span class="concept-formula">✓ High retentivity — to stay magnetised permanently</span><span class="concept-formula">✓ High coercivity — to resist external demagnetising fields</span>Examples: Steel, Alnico, SmCo₅, NdFeB magnets.<strong>Soft magnets (electromagnet cores):</strong> High retentivity, LOW coercivity<div class="concept-trap">Q15 (May 2023) asks the same thing! This is a frequently repeated concept in EAPCET.</div>`,
+    videoKey:'q33'
+  },
+  {
+    id:36, year:'6 May 2019, S-1',
+    text:'Identify the incorrect statement from the following.',
+    opts:['The susceptibility of a diamagnetic material is a positive quantity.','Paramagnetic materials obey Curie\'s law.','Ferromagnetic materials have permanent magnetic domains.','In soft ferromagnetic material, the magnetisation disappears on removal of the external field.'],
+    ans:'a',
+    concept:`<strong>Checking each statement:</strong><span class="concept-formula">A: WRONG! Diamagnetic χ is NEGATIVE (small negative value)</span><span class="concept-formula">B: CORRECT — Curie's law: χ ∝ 1/T for paramagnets</span><span class="concept-formula">C: CORRECT — Ferromagnets have domains</span><span class="concept-formula">D: CORRECT — Soft ferromagnets lose magnetisation easily</span>The incorrect statement is (a) — χ for diamagnets is negative.<div class="concept-trap">This is a "find the WRONG" question. Read carefully — all four are about different magnetic materials!</div>`,
+    videoKey:'q36'
+  }
+];
+
+const TOTAL = QUESTIONS.length;
+let answered = {};   // { qId: 'a'/'b'/'c'/'d' }
+let videoLinks = {
+  q1:'https://youtu.be/DsDIQNO-19E',
+  q4:'https://youtu.be/ePsQIoeppY0',
+  q5:'https://youtu.be/7UIRACq-Fjw',
+  q6:'https://youtu.be/XLI125zE0Rk',
+  q7:'https://youtu.be/Bpqy034utmk',
+  q8:'https://youtu.be/-DQdZi10ng0',
+  q9:'https://youtu.be/WmG2Km6s-us',
+  q10:'https://youtu.be/NEnaGGY0RCc',
+  q12:'https://youtu.be/DwvbKA3k3Ck'
+};
+
+/* ═══════════════════ STORAGE ═══════════════════ */
+function saveState() {
+  try {
+    localStorage.setItem('ce_mag_answered', JSON.stringify(answered));
+    localStorage.setItem('ce_mag_videos', JSON.stringify(videoLinks));
+  } catch(e){}
+}
+function loadState() {
+  try {
+    const a = localStorage.getItem('ce_mag_answered');
+    const v = localStorage.getItem('ce_mag_videos');
+    if(a) answered = JSON.parse(a);
+    if(v) videoLinks = Object.assign(videoLinks, JSON.parse(v));
+  } catch(e){}
+}
+
+/* ═══════════════════ RENDER ═══════════════════ */
+function renderQuestions() {
+  const container = document.getElementById('qContainer');
+  container.innerHTML = '';
+
+  QUESTIONS.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `qcard-${q.id}`;
+    card.style.animationDelay = `${idx * 0.04}s`;
+
+    const userAns = answered[q.id];
+    if(userAns) {
+      card.classList.add(userAns === q.ans ? 'answered-correct' : 'answered-wrong');
+    }
+
+    const opts = ['a','b','c','d'];
+    const optHTML = opts.map(letter => {
+      let cls = 'opt-btn';
+      if(userAns) {
+        if(letter === q.ans) cls += ' reveal-correct';
+        else if(letter === userAns && userAns !== q.ans) cls += ' wrong';
+      }
+      return `<button class="${cls}" onclick="selectOpt(${q.id},'${letter}')" ${userAns?'disabled':''} data-qid="${q.id}" data-opt="${letter}">
+        <span class="opt-letter">${letter.toUpperCase()})</span>
+        <span>${q.opts[opts.indexOf(letter)]}</span>
+      </button>`;
+    }).join('');
+
+    const statusIcon = userAns ? (userAns === q.ans ? '✓' : '✗') : '';
+
+    card.innerHTML = `
+      <div class="q-head">
+        <div class="q-num">Q.${q.id}</div>
+        <div class="q-year-tag">${q.year}</div>
+        <div class="q-text">${q.text}</div>
+        <div class="q-status">${statusIcon}</div>
+      </div>
+      <div class="q-options">${optHTML}</div>
+      ${userAns ? `<div class="answer-reveal show">
+        <div class="ar-icon">✓</div>
+        <div class="ar-text">Correct Answer</div>
+        <div class="ar-ans">Option ${q.ans.toUpperCase()}: ${q.opts[opts.indexOf(q.ans)]}</div>
+      </div>` : '<div class="answer-reveal" id="ar-'+q.id+'"></div>'}
+      <div class="q-actions">
+        <button class="act-btn video-btn" onclick="openVideo(${q.id},'${q.videoKey}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Video Solution
+        </button>
+        <button class="act-btn concept-btn" onclick="toggleConcept(${q.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span id="conceptBtnTxt-${q.id}">View Concept</span>
+        </button>
+      </div>
+      <div class="concept-box" id="concept-${q.id}">
+        <div class="concept-lbl">◆ Core Concept</div>
+        <div class="concept-text">${q.concept}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateStats();
+}
+
+/* ═══════════════════ SELECT OPTION ═══════════════════ */
+function selectOpt(qId, letter) {
+  if(answered[qId]) return;
+  const q = QUESTIONS.find(x => x.id === qId);
+  answered[qId] = letter;
+  saveState();
+
+  const card = document.getElementById(`qcard-${qId}`);
+  const opts = card.querySelectorAll('.opt-btn');
+  opts.forEach(btn => { btn.disabled = true; });
+
+  const optLetters = ['a','b','c','d'];
+  opts.forEach((btn, i) => {
+    const l = optLetters[i];
+    if(l === q.ans) btn.classList.add('reveal-correct');
+    else if(l === letter && letter !== q.ans) btn.classList.add('wrong');
+  });
+
+  // Show answer reveal
+  const ar = document.getElementById(`ar-${qId}`);
+  if(ar) {
+    ar.innerHTML = `<div class="ar-icon">✓</div>
+      <div class="ar-text">Correct Answer</div>
+      <div class="ar-ans">Option ${q.ans.toUpperCase()}: ${q.opts[optLetters.indexOf(q.ans)]}</div>`;
+    ar.classList.add('show');
+  }
+
+  // Status icon
+  const status = card.querySelector('.q-status');
+  if(status) {
+    status.textContent = letter === q.ans ? '✓' : '✗';
+  }
+
+  // Card class
+  card.classList.remove('answered-correct','answered-wrong');
+  card.classList.add(letter === q.ans ? 'answered-correct' : 'answered-wrong');
+
+  // Toast
+  if(letter === q.ans) toast('✓ Correct!','success');
+  else toast('✗ Wrong — check the concept!','error');
+
+  updateStats();
+  checkAllDone();
+}
+
+/* ═══════════════════ CONCEPT TOGGLE ═══════════════════ */
+function toggleConcept(qId) {
+  const box = document.getElementById(`concept-${qId}`);
+  const btnTxt = document.getElementById(`conceptBtnTxt-${qId}`);
+  const isShow = box.classList.contains('show');
+  box.classList.toggle('show');
+  if(btnTxt) btnTxt.textContent = isShow ? 'View Concept' : 'Hide Concept';
+}
+
+/* ═══════════════════ VIDEO ═══════════════════ */
+function openVideo(qId, videoKey) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  const savedUrl = videoLinks[videoKey] || '';
+  const overlay = document.getElementById('vidOverlay');
+  document.getElementById('vidTitle').textContent = `Q.${qId} — Video Solution`;
+  renderVidBody(videoKey, savedUrl, qId);
+  overlay.classList.add('show');
+}
+
+function renderVidBody(videoKey, url, qId) {
+  const body = document.getElementById('vidBody');
+  if(url) {
+    const ytId = extractYT(url);
+    if(ytId) {
+      body.innerHTML = `<div class="vid-frame-wrap">
+        <iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen></iframe>
+      </div>
+      <a class="vid-open-link" href="${url}" target="_blank" rel="noopener">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+        Open in YouTube
+      </a>`;
+    } else {
+      body.innerHTML = `<a class="vid-open-link" href="${url}" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        ◆ Open Video Solution
+      </a>`;
+    }
+  } else {
+    body.innerHTML = `<div class="vid-no-link">
+      <div class="vid-no-link-icon">🎬</div>
+      <div class="vid-no-link-text">No video linked yet — paste link below</div>
+      <input class="vid-link-input" type="url" id="vidInput-${videoKey}" placeholder="https://youtube.com/watch?v=... or any URL" value="${url}">
+      <button class="vid-save-btn" onclick="saveVidLink('${videoKey}',${qId})">◆ Save Video Link</button>
+    </div>`;
+  }
+}
+
+function saveVidLink(videoKey, qId) {
+  const input = document.getElementById(`vidInput-${videoKey}`);
+  if(!input) return;
+  const url = input.value.trim();
+  if(!url) { toast('Paste a valid URL first','error'); return; }
+  videoLinks[videoKey] = url;
+  saveState();
+  renderVidBody(videoKey, url, qId);
+  toast('Video link saved!','success');
+}
+
+function extractYT(url) {
+  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+function closeVid() {
+  document.getElementById('vidOverlay').classList.remove('show');
+}
+function closeVidIfOutside(e) {
+  if(e.target === document.getElementById('vidOverlay')) closeVid();
+}
+
+/* ═══════════════════ STATS ═══════════════════ */
+function updateStats() {
+  const total = TOTAL;
+  const attempted = Object.keys(answered).length;
+  const correct = Object.keys(answered).filter(id => answered[id] === QUESTIONS.find(q=>q.id==id)?.ans).length;
+  const wrong = attempted - correct;
+  const pct = attempted ? Math.round(correct/attempted*100) : 0;
+  const overallPct = Math.round(attempted/total*100);
+
+  // Header stats
+  document.getElementById('st-correct').textContent = correct;
+  document.getElementById('st-wrong').textContent = wrong;
+  document.getElementById('st-score').textContent = pct + '%';
+  document.getElementById('st-left').textContent = total - attempted;
+  document.getElementById('hdrPct').textContent = overallPct + '%';
+  document.getElementById('hdrFill').style.width = overallPct + '%';
+  document.getElementById('hdrCount').textContent = `${attempted} of ${total} questions attempted`;
+
+  // Sticky bar
+  document.getElementById('spFill').style.width = overallPct + '%';
+  document.getElementById('spPct').textContent = overallPct + '%';
+  document.getElementById('spScore').textContent = `${attempted}/${total}`;
+}
+
+function checkAllDone() {
+  if(Object.keys(answered).length === TOTAL) {
+    const correct = Object.keys(answered).filter(id => answered[id] === QUESTIONS.find(q=>q.id==id)?.ans).length;
+    const pct = Math.round(correct/TOTAL*100);
+    const sec = document.getElementById('summarySection');
+    sec.style.display = '';
+    document.getElementById('sum-correct').textContent = correct;
+    document.getElementById('sum-wrong').textContent = TOTAL - correct;
+    document.getElementById('sum-pct').textContent = pct + '%';
+    sec.scrollIntoView({behavior:'smooth', block:'center'});
+    toast(`DPP Complete! Score: ${pct}%`, pct >= 60 ? 'success' : 'error');
+  }
+}
+
+/* ═══════════════════ TOAST ═══════════════════ */
+function toast(msg, type='') {
+  const c = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast' + (type ? ' '+type : '');
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+
+/* ═══════════════════ CURSOR ═══════════════════ */
+const cur = document.getElementById('cur');
+const curDot = document.getElementById('cur-dot');
+document.addEventListener('mousemove', e => {
+  if(cur) { cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px'; }
+  if(curDot) { curDot.style.left = e.clientX+'px'; curDot.style.top = e.clientY+'px'; }
+});
+
+/* SCROLL TOP */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+
+/* ═══════════════════ INIT ═══════════════════ */
+loadState();
+renderQuestions();
+</script>
+</body>
+</html>
